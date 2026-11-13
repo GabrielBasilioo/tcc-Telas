@@ -1133,26 +1133,6 @@ async function compartilharPet(pet) {
     }
 }
 
-function configurarPesquisa() {
-    const searchButton =
-        document.getElementById(
-            'searchBtn'
-        );
-
-    if (!searchButton) {
-        return;
-    }
-
-    searchButton.addEventListener(
-        'click',
-        () => {
-            alert(
-                'Pesquisa de pets em breve.'
-            );
-        }
-    );
-}
-
 async function alternarLike(
     petId,
     button
@@ -1374,7 +1354,7 @@ async function iniciarFeed() {
         return;
     }
 
-    configurarPesquisa();
+    
     await carregarFeed();
     configurarAudioDosVideos();
     configurarLoopFeed();
