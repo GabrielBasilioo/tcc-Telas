@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+        content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+
+    <title>Pesquisar · PetTok</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@400;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet" href="CSS/pesquisa.css">
+<link rel="stylesheet" href="CSS/responsivo.css">
+</head>
+
+<body>
+
+<div class="phone">
+
+    <header class="search-header">
+
+        <button class="search-back" id="voltarBtn" title="Voltar" type="button">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="15 18 9 12 15 6"></polyline>
+            </svg>
+        </button>
+
+        <div class="search-box">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="11" cy="11" r="7"></circle>
+                <line x1="20" y1="20" x2="16.5" y2="16.5"></line>
+            </svg>
+
+            <input
+                type="text"
+                id="searchInput"
+                placeholder="Pesquisar contas"
+                autocomplete="off"
+                autocapitalize="off"
+                spellcheck="false">
+
+            <button class="search-clear" id="limparBtn" type="button" title="Limpar">×</button>
+        </div>
+
+    </header>
+
+    <main class="search-results" id="resultados">
+        <div class="search-message">
+            <span class="search-message-icon">🐾</span>
+            Digite para encontrar contas
+        </div>
+    </main>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="JS/tema.js"></script>
+<script src="JS/pesquisa.js"></script>
+
+</body>
+
+</html>

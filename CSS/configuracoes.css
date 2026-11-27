@@ -1,0 +1,622 @@
+/* =========================================================
+   CONFIGURAÇÕES — alinhada ao visual da tela PERFIL
+   ========================================================= */
+
+:root {
+    --orange: #FF7A29;
+    --orange-dark: #F26A15;
+    --orange-light: #FFA35C;
+    --header: #FF7F20;
+
+    --page: #EDEDED;
+    --surface: #FFF;
+    --surface2: #FAFAFA;
+    --text: #222;
+    --muted: #969699;
+    --line: #DCDCDC;
+    --nav: #FFF;
+    --icon: #FF8740;
+}
+
+html[data-theme="dark"] {
+    --page: #0E0F11;
+    --surface: #1A1C1F;
+    --surface2: #23262A;
+    --text: #F4F4F5;
+    --muted: #A7A9AD;
+    --line: #383B40;
+    --nav: #17191C;
+    --icon: #FF914F;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    min-height: 100vh;
+    background: var(--page);
+    font-family: 'Nunito', sans-serif;
+    color: var(--text);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 24px 0;
+    transition: .2s;
+}
+
+
+.phone {
+    width: 800px;
+    height: 900px;
+    background: var(--surface);
+    border-radius: 28px;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 20px 50px #0002;
+    display: flex;
+    flex-direction: column;
+    transition: .2s;
+}
+
+/* =========================================================
+   HEADER
+   ========================================================= */
+
+.settings-header {
+    flex-shrink: 0;
+    height: 107px;
+    background: linear-gradient(135deg, var(--orange-light), var(--orange-dark));
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 16px;
+    position: relative;
+    overflow: visible;
+}
+
+/* mesma onda em SVG usada na tela de Cadastro */
+.header-wave {
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 100%;
+    height: 40px;
+    z-index: 0;
+    pointer-events: none;
+}
+
+.header-wave path {
+    fill: var(--surface);
+}
+
+.back-btn {
+    position: absolute;
+    left: 16px;
+    top: 27px;
+    border: 0;
+    background: rgba(255, 255, 255, 0.25);
+    color: #fff;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    z-index: 2;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.2s;
+}
+
+.back-btn:hover {
+    background: rgba(255, 255, 255, 0.35);
+}
+
+.back-btn svg {
+    width: 23px;
+    height: 23px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.header-title {
+    position: relative;
+    flex: none;
+    text-align: center;
+    margin-top: -8px;
+    z-index: 2;
+}
+
+.header-title h1 {
+    font: 800 20px/20px 'Baloo 2', sans-serif;
+}
+
+.header-title span {
+    display: block;
+    font-size: 10px;
+    font-weight: 600;
+    margin-top: 2px;
+}
+
+/* =========================================================
+   CONTEÚDO
+   ========================================================= */
+
+.settings-content {
+    position: relative;
+    z-index: 1;
+    flex: 1;
+    overflow-y: auto;
+    scrollbar-width: none;
+    padding: 0 22px 100px;
+}
+
+.settings-content::-webkit-scrollbar {
+    display: none;
+}
+
+.settings-content h2 {
+    font-family: 'Baloo 2', sans-serif;
+    font-size: 10px;
+    font-weight: 800;
+    margin: 0 0 5px;
+    color: var(--text);
+}
+
+.settings-content h2:not(:first-child) {
+    margin-top: 10px;
+}
+
+/* Cards mais próximos do Perfil:
+   arredondamento visível + superfície limpa */
+.settings-card {
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  overflow: hidden;
+  background: var(--surface);
+}
+
+.setting-row {
+  width: 100%;
+  min-height: 58px;
+  padding: 9px 14px;
+
+  display: flex;
+  align-items: center;
+  gap: 13px;
+
+  background: transparent;
+  color: var(--text);
+
+  border: 0;
+  border-bottom: 1px solid var(--line);
+
+  text-align: left;
+  cursor: pointer;
+
+  transition: background .2s ease;
+}
+
+.setting-row:last-child {
+  border-bottom: 0;
+}
+
+.setting-row:hover {
+  background: var(--surface2);
+}
+.setting-row:active {
+    background: rgba(255, 122, 41, .06);
+}
+
+/* Configuração do icone*/
+.row-icon {
+  width: 34px;
+  height: 34px;
+  flex: 0 0 34px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  color: var(--icon);
+
+  font-size: 25px;
+  line-height: 1;
+
+  border-radius: 10px;
+}  
+
+/* Configuração do ccss dos texto*/
+.row-text {
+  min-width: 0;
+  flex: 1;
+
+  display: flex;
+  flex-direction: column;
+
+  
+}
+img{
+    width: 27px;
+  height: 27px;
+  flex: 0 0 27px;
+}
+
+.row-text small {
+  font-size: 9px;
+  color: var(--muted);
+
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+/* Configuração da seta de voltar*/
+
+.chevron {
+  font-size: 25px;
+  line-height: 1;
+
+  color: var(--muted);
+
+  font-weight: 300;
+
+  padding-left: 5px;
+}
+
+/* =========================================================
+   TEMA
+   ========================================================= */
+
+.theme-row {
+    cursor: default;
+}
+
+.theme-switch {
+    display: flex;
+    gap: 2px;
+    border: 1px solid var(--line);
+    border-radius: 15px;
+    padding: 3px;
+    background: var(--surface2);
+}
+
+.theme-switch button {
+    width: 22px;
+    height: 22px;
+    border: 0;
+    border-radius: 50%;
+    background: transparent;
+    color: var(--muted);
+    cursor: pointer;
+    font-size: 12px;
+}
+
+.theme-switch button.active {
+    background: var(--orange);
+    color: #fff;
+}
+
+/* =========================================================
+   SAIR
+   ========================================================= */
+
+.logout {
+    height: 34px;
+    width: 100%;
+    margin-top: 10px;
+    border: 1px solid var(--orange);
+    border-radius: 18px;
+    background: transparent;
+    color: var(--orange);
+    font-size: 10px;
+    font-weight: 800;
+    cursor: pointer;
+    transition: .15s;
+}
+
+.logout:hover {
+    background: rgba(255, 122, 41, .07);
+}
+
+.logout span {
+    font-size: 15px;
+    vertical-align: -1px;
+}
+
+/* =========================================================
+   NAVBAR
+   IMPORTANTE: o HTML precisa usar a mesma estrutura da tela
+   Perfil: 4 nav-items + nav-center + Perfil.
+   ========================================================= */
+
+.bottom-nav {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 78px;
+    background: var(--nav);
+    border-radius: 26px 26px 0 0;
+    box-shadow: 0 -6px 24px #0001;
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    padding: 0 8px;
+    z-index: 10;
+}
+
+.bottom-nav button {
+    border: 0;
+    background: transparent;
+    color: #999;
+    width: 40px;
+    height: 40px;
+    font-size: 27px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    transition: .3s ease;
+}
+
+.bottom-nav button:hover {
+    transform: scale(1.05);
+    color: var(--orange);
+
+}
+
+
+.bottom-nav button svg {
+    width: 24px;
+    height: 24px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.bottom-nav .active {
+    color: var(--orange);
+}
+
+/* Botão central exatamente no conceito usado no Perfil */
+.bottom-nav .nav-center {
+    width: 62px;
+    height: 62px;
+    flex: 0 0 62px;
+    border-radius: 50%;
+    background: linear-gradient(
+        135deg,
+        var(--orange-light),
+        var(--orange)
+    );
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: -30px;
+    box-shadow: 0 10px 20px rgba(255, 122, 41, .4);
+    border: 4px solid var(--nav);
+    overflow: hidden;
+    cursor: pointer;
+    
+}
+
+.bottom-nav .nav-center::before {
+        color: #fff;
+    font-family: 'Nunito', sans-serif;
+    font-size: 31px;
+    font-weight: 700;
+    line-height: 1;
+}
+
+/* =========================================================
+   TOAST
+   ========================================================= */
+
+.toast {
+    position: absolute;
+    z-index: 20;
+    bottom: 88px;
+    left: 50%;
+    transform: translate(-50%, 12px);
+    background: #242424;
+    color: #fff;
+    padding: 8px 13px;
+    border-radius: 9px;
+    font-size: 10px;
+    opacity: 0;
+    pointer-events: none;
+    transition: .2s;
+    max-width: 88%;
+    text-align: center;
+}
+
+.toast.show {
+    opacity: 1;
+    transform: translate(-50%, 0);
+}
+
+/* =========================================================
+   MODAL
+   ========================================================= */
+
+.modal {
+    position: absolute;
+    inset: 0;
+    z-index: 30;
+    background: #0007;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 25px;
+}
+
+.modal.open {
+    display: flex;
+}
+
+.modal-box {
+    width: 100%;
+    padding: 20px;
+    border-radius: 18px;
+    background: var(--surface);
+    box-shadow: 0 15px 40px #0005;
+    position: relative;
+}
+
+.modal-box h3 {
+    font: 800 19px 'Baloo 2', sans-serif;
+    margin-bottom: 7px;
+}
+
+.modal-box p {
+    font-size: 12px;
+    line-height: 1.5;
+    color: var(--text);
+}
+
+.modal-box small {
+    display: block;
+    color: var(--muted);
+    font-size: 10px;
+    margin-top: 7px;
+}
+
+.modal-x {
+    position: absolute;
+    right: 10px;
+    top: 5px;
+    border: 0;
+    background: transparent;
+    color: var(--muted);
+    font-size: 25px;
+    cursor: pointer;
+}
+
+.modal-ok {
+    width: 100%;
+    height: 38px;
+    margin-top: 15px;
+    border: 0;
+    border-radius: 20px;
+    background: linear-gradient(135deg, var(--orange-light), var(--orange-dark));
+    color: #fff;
+    font-weight: 800;
+    cursor: pointer;
+}
+
+/* =========================================================
+   RESPONSIVO
+   ========================================================= */
+
+
+@media (min-width: 1000px) {
+
+    body {
+        width: 768px;
+        height: 100vh;
+        min-height: 100vh;
+        margin: 0 auto;
+        padding: 0;
+
+        align-items: stretch;
+
+        box-shadow: 0 0 25px rgba(0, 0, 0, 0.15);
+    }
+
+    .phone {
+        width: 100%;
+        height: 100vh;
+        min-height: 100vh;
+        max-width: none;
+        max-height: none;
+
+        margin: 0;
+
+        border-radius: 0;
+    }
+
+    #map {
+        width: 100%;
+        height: 100%;
+        min-height: 100%;
+    }
+}
+
+
+/* linha do tema clicável inteira */
+.theme-row{cursor:pointer}
+.theme-row:hover{background:var(--surface2)}
+
+/* =========================================================
+   INSTALAR APLICATIVO (APK) — só aparece na versão web
+   ========================================================= */
+.setting-row[hidden] {
+    display: none;
+}
+
+.install-box {
+    animation: installPop .25s ease;
+}
+
+@keyframes installPop {
+    from { opacity: 0; transform: translateY(14px) scale(.96); }
+    to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.install-actions {
+    display: flex;
+    gap: 12px;
+    margin-top: 18px;
+}
+
+.install-yes,
+.install-no {
+    flex: 1;
+    height: 40px;
+    border-radius: 20px;
+    font-family: inherit;
+    font-weight: 800;
+    font-size: 13px;
+    cursor: pointer;
+    transition: transform .25s ease, box-shadow .25s ease, background .25s ease;
+}
+
+/* Sim: laranja */
+.install-yes {
+    border: 0;
+    background: linear-gradient(135deg, var(--orange-light), var(--orange-dark));
+    color: #fff;
+    box-shadow: 0 6px 14px rgba(255, 122, 41, .35);
+}
+
+.install-yes:hover {
+    transform: translateY(-2px) scale(1.04);
+    box-shadow: 0 10px 20px rgba(242, 106, 21, .45);
+}
+
+/* Não: só a borda laranja */
+.install-no {
+    border: 1.5px solid var(--orange);
+    background: transparent;
+    color: var(--orange);
+}
+
+.install-no:hover {
+    transform: translateY(-2px) scale(1.04);
+    background: rgba(255, 122, 41, .08);
+    box-shadow: 0 8px 16px rgba(255, 122, 41, .22);
+}
+
+.install-yes:active,
+.install-no:active {
+    transform: scale(.97);
+}

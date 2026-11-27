@@ -1,0 +1,3 @@
+Coloque aqui o arquivo do aplicativo com o nome:  pettok.apk
+(o botão "Sim" em Configurações > Instalar aplicativo baixa exatamente este arquivo).
+Para usar outro caminho/nome, altere APK_URL em JS/instalar-app.js.
