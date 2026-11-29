@@ -378,6 +378,10 @@ html[data-theme="dark"] .perm-deny:hover { background: #333; }
 html[data-theme="dark"] .empty-state,
 html[data-theme="dark"] .loading { color: #aaa; }
 
+html[data-theme="dark"] .nav-item:hover {
+    transform: scale(1.05);
+    color: var(--orange-dark);
+}
 @media (min-width: 1000px) {
     body {
         width: 900px;

@@ -1315,3 +1315,7 @@ html[data-theme="dark"] .message-row.sent .pet-card {
 html[data-theme="dark"] .pet-card-text span {
     color: #aaa;
 }
+html[data-theme="dark"] .nav-item:hover {
+    transform: scale(1.05);
+    color: var(--orange-dark);
+}

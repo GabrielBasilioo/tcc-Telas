@@ -1352,7 +1352,10 @@ html[data-theme="dark"] .edit-overlay {
     --ed-text: #f1f1f1;
     --ed-label: #a5a5aa;
 }
-
+html[data-theme="dark"] .nav-center {
+    border-color: var(--nav-bg);
+    border: 4px solid #181818;
+}
 html[data-theme="dark"] .edit-header::after {
     background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 395 60' preserveAspectRatio='none'%3E%3Cpath fill='%23151515' d='M0,30 Q99,10 197,30 T395,30 L395,60 L0,60 Z'/%3E%3C/svg%3E");
 }

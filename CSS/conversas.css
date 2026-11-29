@@ -565,13 +565,10 @@ body {
     transition: .3s ease;
 }
 
-.nav-item:hover {
+.nav-item:hover{
     transform: scale(1.05);
-    color: var(--orange);
+    color: var(--orange-dark);
 }
-
-
-
 .nav-item svg {
     width: 24px;
     height: 24px;
@@ -720,6 +717,11 @@ html[data-theme="dark"] .nav-center {
 
 html[data-theme="dark"] .avatar {
     border-color: #333;
+}
+
+html[data-theme="dark"] .nav-item:hover {
+    transform: scale(1.05);
+    color: var(--orange-dark);
 }
 @media (min-width: 1000px) {
     body {
