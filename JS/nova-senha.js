@@ -18,7 +18,7 @@ const SUPABASE_URL = 'https://blpueqrzgqypkabjnvlu.supabase.co';
 
     async function verificarLink(){
       // O Supabase lê automaticamente o token de recuperação que vem na URL
-      // (depois do clique no link do e-mail) e cria uma sessão temporária.
+      //  e cria uma sessão temporária.
       const { data } = await supabaseClient.auth.getSession();
 
       if(!data.session){

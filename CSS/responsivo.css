@@ -1,14 +1,4 @@
-/* =====================================================================
-   PetTok · RESPONSIVO (celular, tablet e PC)
-   Carregue este arquivo POR ÚLTIMO em todas as telas:
-   <link rel="stylesheet" href="CSS/responsivo.css">
-
-   Ideia:
-   - a tela ocupa 100% da altura visível (100dvh) e NUNCA rola por inteiro;
-   - só a área de conteúdo rola por dentro;
-   - o menu inferior (.bottom-nav) fica colado no fim da tela, sempre visível;
-   - em tablet/PC o app vira uma coluna centralizada (máx. 768px) em tela cheia.
-   ===================================================================== */
+/* PetTok: ajustes para celular, tablet e computador */
 
 :root {
     --app-max: 768px;
@@ -21,7 +11,7 @@ html {
     -webkit-text-size-adjust: 100%;
 }
 
-/* ---------- Página: trava a rolagem do body ---------- */
+/* Configurações gerais da página */
 body {
     margin: 0 !important;
     padding: 0 !important;
@@ -38,7 +28,7 @@ body {
     overscroll-behavior: none;
 }
 
-/* ---------- Container do app (.phone / .app) ---------- */
+/* Tamanho e posicionamento principal do aplicativo */
 .phone,
 .app {
     width: 100% !important;
@@ -53,7 +43,7 @@ body {
     overflow: hidden;
 }
 
-/* Tablet e PC: coluna central com uma sombra leve nas laterais */
+/* Sombra nas laterais em telas maiores */
 @media (min-width: 800px) {
     .phone,
     .app {
@@ -61,12 +51,12 @@ body {
     }
 }
 
-/* Feed estilo vídeo vertical: coluna mais estreita no PC */
+/* Largura do feed de vídeos no computador */
 .phone:has(> .feed) {
     max-width: 560px !important;
 }
 
-/* ---------- Menu inferior: sempre visível no fim da tela ---------- */
+/* Menu inferior fixo na parte de baixo da tela */
 .bottom-nav {
     position: absolute !important;
     left: 0 !important;
@@ -74,11 +64,11 @@ body {
     bottom: 0 !important;
     width: 100% !important;
     margin: 0 !important;
-    border-radius: 0 !important; /* sem cantos arredondados: o menu preenche a base inteira */
-    transform: none !important; /* home.css escalava o menu em 1.05 */
+    border-radius: 0 !important;
+    transform: none !important;
 }
 
-/* ---------- Conversas: a lista não rolava (o .phone não era flex) ---------- */
+/* Organização da tela de conversas */
 .phone:has(> .top-header) {
     display: flex !important;
     flex-direction: column !important;
@@ -91,7 +81,7 @@ body {
     -webkit-overflow-scrolling: touch;
 }
 
-/* ---------- Home: o mapa preenche toda a tela ---------- */
+/* Mapa ocupando toda a tela inicial */
 .phone > #map {
     width: 100% !important;
     height: 100% !important;
@@ -99,7 +89,7 @@ body {
     border-radius: 0 !important;
 }
 
-/* ---------- Áreas que rolam por dentro ---------- */
+/* Rolagem interna das telas */
 .settings-content,
 .chat,
 .search-results,
@@ -109,12 +99,7 @@ body {
     overscroll-behavior: contain;
 }
 
-/* =====================================================================
-   TELAS DE AUTENTICAÇÃO (login/cadastro, recuperar senha, nova senha)
-   Sem rolagem: tudo cabe na altura visível. Espaços, logo e título
-   encolhem junto com a altura da tela (unidades dvh) e, em celular
-   deitado, o layout vira duas colunas. Cores e elementos não mudam.
-   ===================================================================== */
+/* Ajustes das telas de login e cadastro */
 body.auth {
     height: 100dvh !important;
     min-height: 0 !important;
@@ -131,28 +116,28 @@ body.auth .phone {
     overflow: hidden !important;
     padding-top: env(safe-area-inset-top, 0px);
     padding-bottom: env(safe-area-inset-bottom, 0px);
-    justify-content: flex-start; /* logo sempre no topo, acima da área laranja */
+    justify-content: flex-start;
 }
 
-/* recuperar / nova senha: cartão mais estreito */
+/* Largura das telas de recuperação e criação de senha */
 body.auth:not(:has(#authForm)) .phone {
     max-width: 480px !important;
 }
 
-/* ----- Login / cadastro (index) ----- */
+/* Posicionamento da área laranja na tela de login */
 body.auth .phone::before {
-    /* a arte da logo termina ~70% da altura da imagem; a área laranja começa logo abaixo dela */
     top: calc(var(--logo-mt) + var(--logo-h) * 0.79) !important;
     height: calc(100% - var(--logo-mt) - var(--logo-h) * 0.79) !important;
 }
 
+/* Tamanho e posição da logo */
 body.auth .logo {
     height: var(--logo-h) !important;
     margin-top: var(--logo-mt) !important;
     flex-shrink: 0;
 }
 
-/* logo mantém a proporção (232x321) e encolhe junto com a caixa */
+/* Proporção da imagem da logo */
 body.auth .logo img {
     height: min(263px, calc(var(--logo-h) * 0.86));
     width: auto;
@@ -160,6 +145,7 @@ body.auth .logo img {
     object-fit: contain;
 }
 
+/* Título das telas de autenticação */
 body.auth h1.title {
     font-size: clamp(28px, calc(5.2 * var(--vu)), 42px) !important;
     line-height: 1.25 !important;
@@ -168,6 +154,7 @@ body.auth h1.title {
     flex-shrink: 0;
 }
 
+/* Formulário de login e cadastro */
 #authForm {
     width: 100% !important;
     max-width: 460px;
@@ -179,23 +166,25 @@ body.auth h1.title {
 #authForm .field { margin-bottom: var(--gap); }
 #authForm .field input { padding-top: var(--fpt); }
 
-/* o rótulo "em repouso" acompanha o novo espaço do campo;
-   quando flutua (foco/preenchido) segue a regra original (top:-2px) */
+/* Posição dos textos dentro dos campos */
 #authForm .field input:placeholder-shown:not(:focus) + label { top: var(--fpt); }
 
 #authForm .forgot { margin-bottom: clamp(10px, 2.6vh, 26px); margin-bottom: clamp(10px, calc(2.6 * var(--vu)), 26px); }
-/* no cadastro o "Esqueceu a senha?" fica invisível: não deve ocupar altura */
+
+/* Esconde o link de senha esquecida quando necessário */
 #authForm .forgot[style*="hidden"] { display: none; }
 
+/* Botão de entrar ou cadastrar */
 #authForm .submit-btn {
     padding: clamp(10px, calc(1.9 * var(--vu)), 15px) 0;
     font-size: clamp(18px, calc(2.8 * var(--vu)), 22px);
 }
 
+/* Espaçamento dos textos abaixo do formulário */
 #authForm .switch-mode { margin-top: clamp(8px, 1.8vh, 18px); margin-top: clamp(8px, calc(1.8 * var(--vu)), 18px); }
 #authForm .status-msg { margin-top: clamp(4px, 1.4vh, 16px); margin-top: clamp(4px, calc(1.4 * var(--vu)), 16px); }
 
-/* ----- Recuperar senha / nova senha ----- */
+/* Espaçamento das telas de recuperar e criar senha */
 body.auth:not(:has(#authForm)) .phone {
     padding: calc(clamp(36px, 7vh, 56px) + env(safe-area-inset-top, 0px)) clamp(22px, 7vw, 32px)
              calc(clamp(16px, 4vh, 40px) + env(safe-area-inset-bottom, 0px));
@@ -205,10 +194,11 @@ body.auth:not(:has(#authForm)) .phone {
 }
 
 body.auth .subtitle { margin-bottom: clamp(14px, 4.5vh, 40px) !important; margin-bottom: clamp(14px, calc(4.5 * var(--vu)), 40px) !important; }
+
 body.auth #resetForm .field,
 body.auth #newPasswordForm .field { margin-bottom: clamp(14px, 3.4vh, 30px); margin-bottom: clamp(14px, calc(3.4 * var(--vu)), 30px); }
 
-/* ----- Celular deitado: duas colunas (logo + título | formulário) ----- */
+/* Layout em duas colunas quando o celular está deitado */
 @media (max-height: 520px) and (orientation: landscape) {
     body.auth:has(#authForm) .phone {
         display: grid !important;
@@ -236,17 +226,13 @@ body.auth #newPasswordForm .field { margin-bottom: clamp(14px, 3.4vh, 30px); mar
     #authForm .field input:placeholder-shown:not(:focus) + label { top: 14px; }
 }
 
-/* ---------- Celulares pequenos ---------- */
+/* Ajustes para celulares menores */
 @media (max-width: 380px) {
     h1.title { font-size: 34px !important; }
     .vacina-grid { grid-template-columns: 1fr !important; }
 }
 
-/* =====================================================================
-   CONFIGURAÇÕES (e subtelas) + CADASTRO DE PET
-   Textos e campos eram feitos para ~390px: em tablet/PC ficavam
-   minúsculos. Aqui o conteúdo cresce junto com a tela.
-   ===================================================================== */
+/* Ajustes de tamanho das configurações e cadastro de pets */
 @media (min-width: 700px) {
     .settings-content,
     .app > .content {
@@ -261,8 +247,7 @@ body.auth #newPasswordForm .field { margin-bottom: clamp(14px, 3.4vh, 30px); mar
     }
 }
 
-/* Celular deitado (pouca altura): cabeçalho e menu mais baixos,
-   para sobrar espaço de rolagem para o conteúdo */
+/* Ajustes para celulares deitados */
 @media (max-height: 480px) {
     .settings-header {
         height: 72px !important;
@@ -294,22 +279,14 @@ body.auth #newPasswordForm .field { margin-bottom: clamp(14px, 3.4vh, 30px); mar
     }
 }
 
-/* =====================================================================
-   PC / TABLET GRANDE: o app vira um cartão arredondado e centralizado.
-   - mais largo e com tudo maior (zoom), em vez de uma coluna estreita;
-   - ocupa a altura da janela, mas com margem e um TETO de tamanho:
-     ao diminuir o zoom do navegador o cartão não gruda nas bordas,
-     ele para de crescer e fica centralizado com espaço em volta.
-   Ajuste o visual mexendo só nestas variáveis:
-     --wd  largura do cartão (formato de celular)   --z  ampliação do conteúdo
-     --m   margem em volta                      --hmax  altura máxima
-   ===================================================================== */
+/* Ajustes para telas grandes: cartão centralizado */
 :root {
     --z: 1;
     --m: clamp(12px, 3vh, 40px);
     --hmax: 1100px;
 }
 
+/* Aumenta o conteúdo conforme a altura disponível */
 @media (min-width: 900px) and (min-height: 760px) { :root { --z: 1.1; } }
 @media (min-width: 900px) and (min-height: 960px) { :root { --z: 1.25; } }
 @media (min-width: 900px) and (min-height: 1150px) { :root { --z: 1.4; } }
@@ -317,7 +294,7 @@ body.auth #newPasswordForm .field { margin-bottom: clamp(14px, 3.4vh, 30px); mar
 @media (min-width: 900px) and (min-height: 560px) {
     :root {
         --card-h: min(100dvh - 2 * var(--m), var(--hmax));
-        --vu: calc(var(--card-h) / var(--z) / 100); /* telas de login se ajustam à altura do cartão */
+        --vu: calc(var(--card-h) / var(--z) / 100);
     }
 
     body {
@@ -329,7 +306,7 @@ body.auth #newPasswordForm .field { margin-bottom: clamp(14px, 3.4vh, 30px); mar
 
     .phone,
     .app {
-        --wd: 440px; /* proporção de celular: estreito e alto */
+        --wd: 440px;
         zoom: var(--z);
         width: calc(min(var(--wd) * var(--z), 100vw - 2 * var(--m)) / var(--z)) !important;
         max-width: none !important;
@@ -338,32 +315,25 @@ body.auth #newPasswordForm .field { margin-bottom: clamp(14px, 3.4vh, 30px); mar
         box-shadow: 0 20px 50px rgba(0, 0, 0, .18) !important;
     }
 
-    /* feed (vídeo vertical) e telas de autenticação: cartão mais estreito */
+    /* Largura especial para o feed e as telas de login */
     .phone:has(> .feed) { --wd: 410px; max-width: none !important; }
+
     body.auth .phone {
-        --z: 1; /* login/recuperar senha: tamanho normal, sem ampliar */
+        --z: 1;
         --wd: 440px;
         --vu: calc(var(--card-h) / 100);
         max-width: none !important;
         height: calc(var(--card-h) / var(--z)) !important;
     }
 
-    /* o zoom agora é do cartão inteiro: remove o zoom antigo só do conteúdo */
+    /* Remove o zoom antigo das áreas internas */
     .settings-content,
     .app > .content {
         zoom: 1;
     }
 }
 
-
-/* =====================================================================
-   CABEÇALHO COM ONDA (configurações e subtelas, cadastro de pet,
-   conversas, notificações, ajuda e suporte)
-   Antes: uma faixa BRANCA em forma de onda ficava sobre o conteúdo e
-   ele passava por baixo dessa caixa.
-   Agora: o laranja tem a onda como borda inferior (a faixa branca some)
-   e o conteúdo rola POR BAIXO do laranja, desaparecendo ao passar por ele.
-   ===================================================================== */
+/* Cabeçalhos com onda nas diferentes telas do aplicativo */
 .settings-header,
 header.header,
 .top-header {
@@ -377,20 +347,21 @@ header.header,
     mask-size: 100% calc(100% - var(--wave-h) + 1px), 100% var(--wave-h);
 }
 
+/* Remove a antiga faixa branca dos cabeçalhos */
 .settings-header .header-wave,
 header.header .header-wave,
 .top-header .header-wave {
-    display: none !important; /* a faixa branca da onda não é mais necessária */
+    display: none !important;
 }
 
-/* onda baixa (configurações e subtelas) */
+/* Onda menor nas telas de configurações */
 .settings-header {
     --wave-h: 40px;
     -webkit-mask-image: linear-gradient(#000, #000), url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 395 40' preserveAspectRatio='none'%3E%3Cpath d='M0,0 H395 V20 Q295,33 197,20 Q99,7 0,20 Z'/%3E%3C/svg%3E");
     mask-image: linear-gradient(#000, #000), url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 395 40' preserveAspectRatio='none'%3E%3Cpath d='M0,0 H395 V20 Q295,33 197,20 Q99,7 0,20 Z'/%3E%3C/svg%3E");
 }
 
-/* onda alta (cadastro, conversas, notificações) */
+/* Onda maior nas telas de cadastro, conversas e notificações */
 header.header,
 .top-header {
     --wave-h: 63px;
@@ -398,7 +369,7 @@ header.header,
     mask-image: linear-gradient(#000, #000), url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 395 60' preserveAspectRatio='none'%3E%3Cpath d='M0,0 H395 V30 Q295,50 197,30 Q99,10 0,30 Z'/%3E%3C/svg%3E");
 }
 
-/* A área de rolagem sobe por trás da onda e o 1º item continua no mesmo lugar */
+/* Conteúdo de configurações passando por baixo do cabeçalho */
 .settings-content {
     position: relative;
     z-index: 1;
@@ -406,20 +377,21 @@ header.header,
     padding-top: 40px !important;
 }
 
+/* Ajuste da rolagem nas telas principais */
 .app > .content,
 .phone > .content {
     position: relative;
     z-index: 1;
     margin-top: -63px;
-    padding-top: 81px !important; /* 63px da onda + 18px de respiro que já existia */
+    padding-top: 81px !important;
 }
 
-/* notificações tinha só 6px de respiro */
+/* Espaçamento específico da tela de notificações */
 .phone > .content#content {
     padding-top: 69px !important;
 }
 
-/* ajuda e suporte (a área de rolagem é o .chat; o header é o .app > .header) */
+/* Ajuste da área de conversa para passar por baixo do cabeçalho */
 .phone > .chat {
     position: relative;
     z-index: 1;

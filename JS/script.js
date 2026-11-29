@@ -36,8 +36,7 @@
     });
 
     // ---- Conexão com o Supabase ----
-    // ⚠️ A chave abaixo é a "anon/publishable" — segura para expor no front-end,
-    // desde que o RLS esteja ativo nas suas tabelas (já está).
+    
     const SUPABASE_URL = 'https://blpueqrzgqypkabjnvlu.supabase.co';
     const SUPABASE_ANON_KEY = 'sb_publishable_b3ObyBNc_RiI5yoq8klo-Q_aSfOYVAg';
 

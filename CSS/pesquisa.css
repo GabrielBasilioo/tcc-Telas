@@ -246,6 +246,9 @@ body {
 .history-remove:hover {
     background: rgba(0, 0, 0, .06);
 }
+/* =========================
+   TEMA ESCURO
+========================= */
 
 html[data-theme="dark"] .history-header h3 {
     color: #f2f2f2;
@@ -254,10 +257,6 @@ html[data-theme="dark"] .history-header h3 {
 html[data-theme="dark"] .history-remove:hover {
     background: rgba(255, 255, 255, .1);
 }
-
-/* =========================
-   TEMA ESCURO
-========================= */
 
 html[data-theme="dark"] body {
     background: #000;

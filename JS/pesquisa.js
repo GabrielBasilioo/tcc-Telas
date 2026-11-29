@@ -8,16 +8,11 @@ const supabaseClient = window.supabase.createClient(
     SUPABASE_ANON_KEY
 );
 
-/*
- * Colunas da tabela "profiles" onde a busca será feita.
- * Se sua tabela tiver uma coluna de nome (ex.: 'nome' ou 'full_name'),
- * adicione aqui para pesquisar por ela também:
- * const COLUNAS_BUSCA = ['username', 'nome'];
- */
+
 const COLUNAS_BUSCA = ['username'];
 
 const LIMITE_RESULTADOS = 30;
-const ATRASO_DIGITACAO = 300; // ms
+const ATRASO_DIGITACAO = 300; 
 
 const input = document.getElementById('searchInput');
 const searchBox = document.querySelector('.search-box');
@@ -31,7 +26,6 @@ let usuarioId = null;
 
 /* =========================
    HISTÓRICO DE PESQUISAS
-   (salvo no navegador, separado por usuário)
 ========================= */
 
 const MAX_HISTORICO = 15;
@@ -167,7 +161,6 @@ function criarResultado(perfil, noHistorico = false) {
 
     const username = perfil.username || 'usuario';
 
-    // Usa uma coluna de nome se existir; senão, repete o username
     const nomeExibicao =
         perfil.nome || perfil.full_name || perfil.name || username;
 

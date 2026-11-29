@@ -103,7 +103,7 @@
     id="followProfileBtn"
     style="display: none;">
     Seguir'
-    
+
 </button>
 
     <button
@@ -204,11 +204,6 @@
 
   <!-- ============================================================
        TELA "EDITAR PERFIL"
-       Some/aparece ao clicar em "Editar perfil" (editProfileBtn) ou
-       no ícone de lápis do avatar aqui dentro (editAvatarBtn).
-       Todos os campos são carregados em abrirEdicao() e salvos em
-       saveEditBtn (ver bloco "EDITAR PERFIL" no <script> no fim do
-       arquivo).
        ============================================================ -->
   <div class="edit-overlay" id="editOverlay">
 
@@ -222,9 +217,7 @@
 
     <div class="edit-scroll-area">
 
-      <!-- Avatar (reaproveita o mesmo input de arquivo #avatarInput
-           usado na tela principal do perfil, então a foto sobe pro
-           Supabase Storage do jeito que já funcionava) -->
+      <!-- Avatar  -->
       <div class="edit-avatar-wrap">
         <div class="edit-avatar-circle" id="editAvatarCircle">
           <svg id="editAvatarDefaultIcon" viewBox="0 0 24 24" fill="currentColor"><path d="M12 12a5 5 0 1 0 0-10a5 5 0 0 0 0 10Z"/><path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8"/></svg>
@@ -239,13 +232,7 @@
         <span class="dot"></span>
       </div>
 
-      <!-- ---- Card: Informações Pessoais ----
-           username -> coluna "username" (já existia)
-           email    -> email de login do Supabase Auth (auth.users);
-                       alterar aqui dispara e-mail de confirmação de
-                       troca de e-mail (comportamento padrão do Supabase)
-           phone / birth_date -> colunas novas na tabela "profiles"
-           (ver aviso no comentário do <script>, seção "EDITAR PERFIL") -->
+      <!-- ---- Card: Informações Pessoais ---- -->
       <div class="info-card">
         <h3 class="info-card-title">Informações Pessoais</h3>
 
@@ -282,7 +269,7 @@
         </div>
       </div>
 
-      <!-- ---- Card: Bio (já existia no código antigo, coluna "bio") ---- -->
+      <!-- ---- Card: Bio  ---- -->
       <div class="info-card">
         <h3 class="info-card-title">Sobre você</h3>
         <div class="edit-field">

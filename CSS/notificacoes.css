@@ -293,7 +293,7 @@ body {
 .loading { text-align: center; padding: 30px; font-size: 12px; color: #888; }
 .error-message { text-align: center; padding: 30px; color: #d33; font-size: 12px; }
 
-/* ---------- TOAST (aviso dentro do app) ---------- */
+/* ---------- aviso dentro do app ---------- */
 .toast {
     position: absolute;
     top: 14px; left: 50%;

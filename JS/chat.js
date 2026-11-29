@@ -34,8 +34,6 @@ const backBtn = document.getElementById('backBtn');
 const attachmentBtn = document.getElementById('attachmentBtn');
 
 
-// ---- elementos criados por JS (não precisa mexer no HTML) ----
-
 const fileInput = document.createElement('input');
 fileInput.type = 'file';
 fileInput.accept = 'image/*,video/*';

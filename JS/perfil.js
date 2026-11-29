@@ -117,17 +117,6 @@ if (visualizandoOutroPerfil) {
 }
 
 
-
-  // ⚠️ IMPORTANTE: além de "username, avatar_url, bio" (que já existiam),
-  // esta busca tenta trazer também "phone, birth_date, state, city" —
-  // colunas NOVAS usadas pela tela de edição. Se elas ainda não existirem
-  // na tabela "profiles", o Supabase erro nessa 1ª tentativa; por isso,
-  // logo abaixo, há um "plano B" que busca só as colunas antigas — assim
-  // nome/foto/bio continuam aparecendo normalmente mesmo sem rodar o SQL:
-  //   alter table profiles add column phone text;
-  //   alter table profiles add column birth_date date;
-  //   alter table profiles add column state text;
-  //   alter table profiles add column city text;
   let profile, error;
   ({ data:profile, error } = await supabaseClient
     .from('profiles')
@@ -852,8 +841,6 @@ function adicionarPublicacaoCurtida(
 
 // ---------- EDITAR PERFIL ----------
 
-// Abre a tela cheia de edição e preenche cada campo com o que já está
-// carregado em "currentProfile" / "currentEmail" (buscados em carregarPerfil).
 editProfileBtn.addEventListener('click', () => {
   editUsernameInput.value = usernameText.textContent.replace(/^@/, '');
   editHandleText.textContent = usernameText.textContent;
@@ -866,7 +853,7 @@ editProfileBtn.addEventListener('click', () => {
   editOverlay.classList.add('open');
 });
 
-// Botão de voltar (seta) no cabeçalho laranja fecha a tela de edição
+// Botão de voltar
 closeEdit.addEventListener('click', () => editOverlay.classList.remove('open'));
 
 saveEditBtn.addEventListener('click', async () => {
@@ -928,9 +915,8 @@ saveEditBtn.addEventListener('click', async () => {
   editStatus.textContent = 'Salvando...';
   editStatus.className = 'edit-status';
 
-  // 1) Atualiza a tabela "profiles" com todos os campos da tela.
-  //    (as colunas phone/birth_date/state/city precisam existir — ver
-  //    o comentário em carregarPerfil() com o SQL para criá-las)
+  // Atualiza a tabela "profiles" com todos os campos da tela.
+
   const { error } = await supabaseClient
     .from('profiles')
     .update({
@@ -958,8 +944,7 @@ saveEditBtn.addEventListener('click', async () => {
 
   let avisoColunas = '';
   if(error){
-    // Plano B: colunas novas ainda não existem no banco — salva pelo
-    // menos username e bio (como já funcionava antes), sem perder tudo.
+    
     console.warn('Não deu pra salvar phone/birth_date/state/city ainda, salvando só username/bio:', error.message);
     ({ error } = await supabaseClient
       .from('profiles')
@@ -978,9 +963,8 @@ saveEditBtn.addEventListener('click', async () => {
 
 
   
-  // 2) Se o email foi alterado, atualiza no Supabase Auth (login).
-  //    Por segurança, o Supabase envia um link de confirmação para o
-  //    e-mail novo antes de efetivar a troca — por isso avisamos o usuário.
+  //    email confirmação  
+
   let avisoEmail = '';
   if(novoEmail && novoEmail !== currentEmail){
     const { error:emailError } = await supabaseClient.auth.updateUser({ email: novoEmail });
@@ -1016,8 +1000,7 @@ avatarInput.addEventListener('change', async () => {
   avatarImg.src = previewUrl;
   avatarImg.style.display = 'block';
   avatarDefaultIcon.style.display = 'none';
-  // o input de arquivo (#avatarInput) é o mesmo usado pelo botão de
-  // câmera dentro da tela "Editar perfil", então atualizamos as duas prévias
+
   editAvatarImg.src = previewUrl;
   editAvatarImg.style.display = 'block';
   editAvatarDefaultIcon.style.display = 'none';
@@ -1123,9 +1106,7 @@ if (addPostTile && postInput) {
 }
 
 
-// Estado visual do botão (estilo rede social):
-//  - não segue  -> "Seguir" (laranja)
-//  - já segue   -> "Seguindo" (neutro, sem laranja) + aparece "Enviar mensagem"
+// Estado visual do botão
 function aplicarEstadoSeguir(btn, seguindo) {
 
     btn.textContent = seguindo ? 'Seguindo' : 'Seguir';

@@ -1,7 +1,5 @@
 // ======================================================
-// PetTok - Notificações em TODAS as telas (menos o login)
-// Incluir em: home, feed, cadastroPet, conversas, chat,
-// perfil, configuracoes, notificacoes, ajuda-suporte.
+// PetTok - Notificações 
 // ======================================================
 (() => {
     'use strict';
@@ -98,8 +96,7 @@
 
     window.PetTokPush = { ativar, desativar };
 
-    // ---------------- Notificação feita pela própria página (reserva) ----------------
-    // Usa a MESMA tag do servidor, então nunca aparece duplicada.
+    // ---------------- Notificação feita pela própria página ----------------
     async function mostrar({ tag, title, body, icon, url, de, tipo }) {
         if (!suportaPush || Notification.permission !== 'granted') return;
         const visivel = document.visibilityState === 'visible';
@@ -194,7 +191,7 @@
     // ---------------- Início ----------------
     document.addEventListener('DOMContentLoaded', async () => {
         const { data } = await sb.auth.getUser();
-        if (!data || !data.user) return;          // não logado: não faz nada
+        if (!data || !data.user) return;          
         me = data.user;
 
         await registrarSW();
@@ -208,7 +205,7 @@
         if (Notification.permission === 'granted') await inscrever();
         else if (Notification.permission === 'default') setTimeout(oferecerPermissao, 1500);
 
-        // Se a permissão for concedida por outro botão (ex.: tela de notificações)
+        // Se a permissão for concedida por outro botão
         try {
             const st = await navigator.permissions.query({ name: 'notifications' });
             st.onchange = () => { if (Notification.permission === 'granted') inscrever(); };

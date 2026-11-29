@@ -27,9 +27,7 @@ const SUPABASE_URL = 'https://blpueqrzgqypkabjnvlu.supabase.co';
       statusMsg.classList.remove('error');
       statusMsg.textContent = 'Enviando...';
 
-      // Monta o link de volta para "nova-senha.html" usando o mesmo endereço
-      // onde esta página está hospedada — funciona em qualquer domínio.
-      // Força o envio do link correto hospedado no GitHub Pages
+      
       const redirectTo = 'https://gabrielbasilioo.github.io/tcc-Telas/nova-senha.html';
 
       const { error } = await supabaseClient.auth.resetPasswordForEmail(email, { redirectTo });

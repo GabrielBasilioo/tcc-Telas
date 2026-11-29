@@ -436,18 +436,7 @@ function configurarLoopFeed() {
     feed.querySelectorAll('.feed-post-clone')
         .forEach(clone => clone.remove());
 
-    /*
-     * Criamos uma cópia ANTES dos posts originais
-     * e outra DEPOIS.
-     *
-     * Fica assim:
-     *
-     * [1] [2] [3] [4]
-     * [1] [2] [3] [4]
-     * [1] [2] [3] [4]
-     *
-     * O usuário começa no bloco do meio.
-     */
+    
 
     const alturaOriginal =
         postsOriginais.reduce(
@@ -482,7 +471,7 @@ function configurarLoopFeed() {
         });
 
     // =========================
-    // CLONES DO COMEÇO
+    // CLONES DO COMEÇO loop
     // =========================
 
     postsOriginais.forEach(post => {
@@ -497,15 +486,7 @@ function configurarLoopFeed() {
         feed.appendChild(clone);
     });
 
-    /*
-     * Agora existem 3 blocos:
-     *
-     * bloco anterior
-     * bloco original
-     * bloco seguinte
-     *
-     * Começamos exatamente no bloco original.
-     */
+    
 
     feed.scrollTop =
         alturaOriginal;
@@ -520,13 +501,7 @@ function configurarLoopFeed() {
                 return;
             }
 
-            /*
-             * Se passou para o bloco seguinte,
-             * volta exatamente um bloco.
-             *
-             * Para o usuário parece que
-             * continuou normalmente.
-             */
+            
 
             if (
                 feed.scrollTop >=
@@ -545,13 +520,7 @@ function configurarLoopFeed() {
                 return;
             }
 
-            /*
-             * Se voltou para o bloco anterior,
-             * avança exatamente um bloco.
-             *
-             * Assim também existe loop
-             * de baixo para cima.
-             */
+            
 
             if (
                 feed.scrollTop <= 0

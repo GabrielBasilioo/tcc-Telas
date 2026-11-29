@@ -875,95 +875,8 @@ body {
         height: 78px;
     }
 }
-
-
 /* =========================================
-   TEMA ESCURO
-========================================= */
-
-html[data-theme="dark"] body {
-    background: #121212;
-}
-
-
-html[data-theme="dark"] .phone {
-    background: #1e1e1e;
-}
-
-
-html[data-theme="dark"] .nav-item.active {
-    color: var(--orange);
-}
-
-
-html[data-theme="dark"] .nav-center {
-    border: 3px solid #000000;
-}
-
-
-html[data-theme="dark"] .messages-container {
-    background: #1e1e1e;
-}
-
-
-html[data-theme="dark"] .message-form {
-    background: #1e1e1e;
-}
-
-
-html[data-theme="dark"] .message-row.received .message-bubble {
-    background: #333333;
-
-    color: #ffffff;
-}
-
-
-html[data-theme="dark"] .message-form input {
-    background: #292929;
-
-    border-color: #444;
-
-    color: #ffffff;
-}
-
-
-html[data-theme="dark"] .message-form input::placeholder {
-    color: #999;
-}
-
-
-html[data-theme="dark"] .attachment-btn {
-    color: #aaa;
-}
-
-
-html[data-theme="dark"] .bottom-nav {
-    background: #1e1e1e;
-
-    border-top-color: #333;
-}
-
-
-html[data-theme="dark"] .nav-item {
-    color: #aaa;
-}
-
-
-html[data-theme="dark"] .loading {
-    color: #aaa;
-}
-
-
-html[data-theme="dark"] .empty-chat {
-    color: #aaa;
-}
-
-
-html[data-theme="dark"] .empty-chat strong {
-    color: #ffffff;
-}
-/* =========================================
-   MÍDIA NO CHAT  (cole no final do chat.css)
+   MÍDIA NO CHAT 
 ========================================= */
 
 /* balão com foto/vídeo */
@@ -1100,23 +1013,8 @@ html[data-theme="dark"] .empty-chat strong {
     cursor: pointer;
 }
 
-/* tema escuro */
-html[data-theme="dark"] .media-preview {
-    background: #1e1e1e;
-}
-
-html[data-theme="dark"] .media-preview .preview-info {
-    color: #ddd;
-}
-
-html[data-theme="dark"] .media-preview .preview-remove {
-    background: #333;
-    color: #ddd;
-}
-
 /* =========================================
-   CONTEXTO DO PET  (cole no final do chat.css,
-   depois do chat-media.css)
+   CONTEXTO DO PET  
 ========================================= */
 
 /* área única acima do campo de mensagem */
@@ -1290,8 +1188,107 @@ a.pet-card {
 .message-bubble.has-media .pet-card {
     margin: 3px 3px 4px;
 }
+/* =========================================
+   TEMA ESCURO
+========================================= */
 
-/* tema escuro */
+html[data-theme="dark"] body {
+    background: #121212;
+}
+
+
+html[data-theme="dark"] .phone {
+    background: #1e1e1e;
+}
+
+
+html[data-theme="dark"] .nav-item.active {
+    color: var(--orange);
+}
+
+
+html[data-theme="dark"] .nav-center {
+    border: 3px solid #000000;
+}
+
+
+html[data-theme="dark"] .messages-container {
+    background: #1e1e1e;
+}
+
+
+html[data-theme="dark"] .message-form {
+    background: #1e1e1e;
+}
+
+
+html[data-theme="dark"] .message-row.received .message-bubble {
+    background: #333333;
+
+    color: #ffffff;
+}
+
+
+html[data-theme="dark"] .message-form input {
+    background: #292929;
+
+    border-color: #444;
+
+    color: #ffffff;
+}
+
+
+html[data-theme="dark"] .message-form input::placeholder {
+    color: #999;
+}
+
+
+html[data-theme="dark"] .attachment-btn {
+    color: #aaa;
+}
+
+
+html[data-theme="dark"] .bottom-nav {
+    background: #1e1e1e;
+
+    border-top-color: #333;
+}
+
+
+html[data-theme="dark"] .nav-item {
+    color: #aaa;
+}
+
+
+html[data-theme="dark"] .loading {
+    color: #aaa;
+}
+
+
+html[data-theme="dark"] .empty-chat {
+    color: #aaa;
+}
+
+
+html[data-theme="dark"] .empty-chat strong {
+    color: #ffffff;
+}
+
+
+html[data-theme="dark"] .media-preview {
+    background: #1e1e1e;
+}
+
+html[data-theme="dark"] .media-preview .preview-info {
+    color: #ddd;
+}
+
+html[data-theme="dark"] .media-preview .preview-remove {
+    background: #333;
+    color: #ddd;
+}
+
+
 html[data-theme="dark"] .composer-extras {
     background: #1e1e1e;
 }

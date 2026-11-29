@@ -8,7 +8,7 @@ const quando = iso => iso ? new Date(iso).toLocaleString('pt-BR', { dateStyle: '
     $('ultimo').textContent = quando(me.last_sign_in_at);
     $('criada').textContent = quando(me.created_at);
 
-    // ---- redefinir senha por e-mail (mesmo fluxo do "esqueci minha senha") ----
+    // ---- redefinir senha por e-mail  ----
     $('enviarLink').onclick = async () => {
         const btn = $('enviarLink');
         btn.disabled = true;
@@ -22,7 +22,7 @@ const quando = iso => iso ? new Date(iso).toLocaleString('pt-BR', { dateStyle: '
         }, 1000);
     };
 
-    // ---- trocar e-mail (com confirmação) ----
+    // ---- trocar e-mail ----
     $('trocarEmail').onclick = async () => {
         const novo = $('novoEmail').value.trim();
         if (!/^\S+@\S+\.\S+$/.test(novo)) return toast('Informe um e-mail válido.');

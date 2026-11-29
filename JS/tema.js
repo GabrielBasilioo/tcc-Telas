@@ -106,10 +106,7 @@
             }
 
 
-            // Cria um cliente exclusivo do tema.
-            // As variáveis ficam dentro desta função
-            // e não entram em conflito com home.js,
-            // perfil.js etc.
+
             supabaseTema =
                 window.supabase.createClient(
                     SUPABASE_URL,
@@ -135,8 +132,7 @@
             }
 
 
-            // Se não estiver logado, não faz nada.
-            // A página continua funcionando normalmente.
+            
             if (!data.session) {
                 return;
             }

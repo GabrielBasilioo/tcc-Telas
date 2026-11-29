@@ -303,7 +303,6 @@ async function carregarConversas() {
 
     // ----------------------------------------
     // COLOCAR CONVERSAS COM MENSAGENS
-    // PRIMEIRO
     // ----------------------------------------
 
     conversations.sort(

@@ -5,7 +5,7 @@
 // ======================================================
 (function () {
 
-    // Caminho do APK (coloque o arquivo na pasta APK/)
+    // Caminho do APK 
     const APK_URL = 'APK/pettok.apk';
     const APK_NOME = 'PetTok.apk';
 
@@ -73,7 +73,7 @@
         try {
             const r = await fetch(APK_URL, { method: 'HEAD' });
             if (!r.ok) { toast('O aplicativo ainda não está disponível para download.'); return; }
-        } catch (e) { /* sem como checar (ex.: arquivo local): tenta baixar mesmo assim */ }
+        } catch (e) { }
 
         const a = document.createElement('a');
         a.href = APK_URL;
