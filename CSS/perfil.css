@@ -300,11 +300,7 @@ html[data-theme="dark"] .username {
 }
 
 /* =====================================================================
-   TELA "EDITAR PERFIL" (tela cheia, estilo do print de referência)
-   Abre por cima do conteúdo do perfil quando o usuário clica em
-   "Editar perfil". Fica visível só o header laranja + os cards de
-   informação + botão salvar; o menu inferior (.bottom-nav) continua
-   visível porque essa camada para 78px antes do fim (altura do nav).
+   TELA "EDITAR PERFIL"
    ===================================================================== */
 
 .edit-overlay {
@@ -985,7 +981,7 @@ html[data-theme="dark"] .edit-header::after {
 }
 
 /* =========================================
-   MODAL DE CONFIRMAÇÃO DE EXCLUSÃO
+   CONFIRMAÇÃO DE EXCLUSÃO
    ========================================= */
 
 .delete-modal {
@@ -1120,7 +1116,7 @@ html[data-theme="dark"] .edit-header::after {
 }
 
 
-/* Modal de edição do pet: começa escondido */
+/* edição do pet: começa escondido */
 .edit-pet-modal {
     display: none;
     position: fixed;
@@ -1291,11 +1287,7 @@ html[data-theme="dark"] .edit-header::after {
 
 
 
-/* =====================================================================
-   SEGUIR / SEGUINDO / ENVIAR MENSAGEM (estilo rede social)
-   "Seguir" é laranja; ao seguir o botão fica neutro (sem laranja) e
-   aparece "Enviar mensagem" logo abaixo, no mesmo estilo neutro.
-   ===================================================================== */
+/*Botao Seguir, seguindo e enviar mensagem do perfil*/
 .edit-profile-btn.following,
 .edit-profile-btn.message-profile-btn {
     background: #EFEFEF;
@@ -1335,11 +1327,34 @@ html[data-theme="dark"] .edit-header::after {
     cursor: default;
 }
 
+.edit-pet-card {
+    background: #fff;
+    color: #2c2c2c;
+    transition: background .25s ease, color .25s ease;
+}
+
+.edit-pet-card label {
+    color: #555;
+}
+
+.edit-pet-card input:not([type="checkbox"]),
+.edit-pet-card select,
+.edit-pet-card textarea {
+    background: #fff;
+    color: #2c2c2c;
+    border-color: #ddd;
+}
+
+.edit-pet-header h2 {
+    color: inherit;
+}
+
+
 @keyframes msgBtnIn {
     from { opacity: 0; transform: translateY(-8px); }
     to   { opacity: 1; transform: translateY(0); }
 }
-
+/* Tema escuro daqui pra baixo */
 html[data-theme="dark"] .edit-profile-btn.following,
 html[data-theme="dark"] .edit-profile-btn.message-profile-btn {
     background: #2A2D31;
@@ -1351,4 +1366,52 @@ html[data-theme="dark"] .edit-profile-btn.message-profile-btn {
 html[data-theme="dark"] .edit-profile-btn.following:hover,
 html[data-theme="dark"] .edit-profile-btn.message-profile-btn:hover {
     background: #34383D;
+}
+
+
+html[data-theme="dark"] .edit-pet-card {
+    background: #202020;
+    color: #f1f1f1;
+    box-shadow: 0 15px 45px rgba(0, 0, 0, .5);
+}
+
+html[data-theme="dark"] .edit-pet-card label {
+    color: #c5c5c5;
+}
+
+html[data-theme="dark"] .edit-pet-card input:not([type="checkbox"]),
+html[data-theme="dark"] .edit-pet-card select,
+html[data-theme="dark"] .edit-pet-card textarea {
+    background: #292929;
+    color: #f1f1f1;
+    border-color: #414141;
+    color-scheme: dark;
+}
+
+html[data-theme="dark"] .edit-pet-card input::placeholder,
+html[data-theme="dark"] .edit-pet-card textarea::placeholder {
+    color: #888;
+}
+
+html[data-theme="dark"] .edit-pet-card input:focus,
+html[data-theme="dark"] .edit-pet-card select:focus,
+html[data-theme="dark"] .edit-pet-card textarea:focus {
+    border-color: #FF7A29;
+    outline: none;
+}
+
+html[data-theme="dark"] .edit-pet-header button {
+    color: #f1f1f1;
+}
+
+html[data-theme="dark"] .edit-pet-checks label {
+    color: #e0e0e0;
+}
+
+html[data-theme="dark"] .edit-pet-checks input {
+    accent-color: #FF7A29;
+}
+
+html[data-theme="dark"] #editPetStatus {
+    color: #e0e0e0;
 }
