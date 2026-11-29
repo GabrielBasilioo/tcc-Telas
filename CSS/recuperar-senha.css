@@ -31,15 +31,7 @@
     flex-direction:column;
   }
 
-  .phone::before{
-    content:"";
-    position:absolute;
-    top:0; left:0;
-    width: 90px;
-    height: 90px;
-    background: var(--bg-page);
-    border-bottom-right-radius: 60px;
-  }
+
 
   h1.title{
     font-family:'Baloo 2', sans-serif;
