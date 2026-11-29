@@ -50,35 +50,6 @@ body {
 }
 
 
-.doodles {
-    position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    height: 300px;
-    pointer-events: none;
-    background-image:
-        radial-gradient(
-            circle at 12% 10%,
-            rgba(255, 150, 60, .1) 3px,
-            transparent 3px
-        ),
-        radial-gradient(
-            circle at 85% 8%,
-            rgba(255, 150, 60, .1) 3px,
-            transparent 3px
-        ),
-        radial-gradient(
-            circle at 90% 30%,
-            rgba(255, 150, 60, .1) 3px,
-            transparent 3px
-        ),
-        radial-gradient(
-            circle at 8% 32%,
-            rgba(255, 150, 60, .1) 3px,
-            transparent 3px
-        );
-}
 
 .content {
     position: relative;
@@ -535,7 +506,7 @@ body {
     font-weight: 700;
     color: #4a4a4a;
     min-height: 16px;
-    margin: 4px 0 12px;
+    margin: 4px 0 5px;
     text-align: center;
 }
 
@@ -549,6 +520,8 @@ body {
 
 .save-edit-btn {
     width: 100%;
+    
+    margin-bottom: 30px;
     background: linear-gradient(
         135deg,
         var(--orange),

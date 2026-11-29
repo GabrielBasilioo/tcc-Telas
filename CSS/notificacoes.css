@@ -377,7 +377,6 @@ html[data-theme="dark"] .filter-tab.active { background: #3a2a1d; }
 html[data-theme="dark"] .perm-deny:hover { background: #333; }
 html[data-theme="dark"] .empty-state,
 html[data-theme="dark"] .loading { color: #aaa; }
-
 html[data-theme="dark"] .nav-item:hover {
     transform: scale(1.05);
     color: var(--orange-dark);

@@ -227,7 +227,7 @@ input[type="number"],
 textarea {
     width: 100%;
     height: 46px;
-    border: 1.5px solid var(--field-border);
+    border: 1.5px solid var(--orange);
     border-radius: 12px;
     background: var(--field-bg);
     outline: none;
@@ -284,7 +284,7 @@ textarea {
 .fake-check {
     width: 18px;
     height: 18px;
-    border: 1.5px solid var(--field-border);
+    border: 1.5px solid var(--orange);
     border-radius: 6px;
     background: var(--field-bg);
     position: relative;
@@ -501,4 +501,8 @@ select:focus { border-color: var(--orange); }
         border-radius: 0;
     }
 
+}
+
+html[data-theme ="dark"] .fake-check  {
+    border: 1px solid var(--line);
 }

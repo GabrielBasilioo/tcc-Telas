@@ -17,7 +17,9 @@
     --nav: #FFF;
     --icon: #FF8740;
 }
-
+html[data-theme ="dark"] .theme-switch {
+    border: 1px solid var(--line);
+}
 html[data-theme="dark"] {
     --page: #0E0F11;
     --surface: #1A1C1F;
@@ -280,7 +282,7 @@ img{
 .theme-switch {
     display: flex;
     gap: 2px;
-    border: 1px solid var(--line);
+    border: 1px solid var(--orange);
     border-radius: 15px;
     padding: 3px;
     background: var(--surface2);

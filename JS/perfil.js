@@ -856,137 +856,220 @@ editProfileBtn.addEventListener('click', () => {
 // Botão de voltar
 closeEdit.addEventListener('click', () => editOverlay.classList.remove('open'));
 
+
+ // ---------- EDITAR PERFIL ----------
+
+editProfileBtn.addEventListener('click', () => {
+    editUsernameInput.value = usernameText.textContent.replace(/^@/, '');
+    editHandleText.textContent = usernameText.textContent;
+    editBioInput.value = currentBio;
+    editEmailInput.value = currentEmail;
+    editPhoneInput.value = currentProfile.phone || '';
+    editBirthInput.value = currentProfile.birth_date || '';
+
+    editStatus.textContent = '';
+    editStatus.className = 'edit-status';
+
+    editOverlay.classList.add('open');
+});
+
+// Botão de voltar
+closeEdit.addEventListener('click', () => {
+    editOverlay.classList.remove('open');
+});
+
+function validarCelularBrasil(telefone) {
+
+    // Remove espaços, parênteses, traços e outros separadores
+    const numero = telefone.replace(/\D/g, '');
+
+    // Remove o código 55 quando informado
+    const nacional = numero.startsWith('55') && numero.length === 13
+        ? numero.slice(2)
+        : numero;
+
+    // DDDs brasileiros válidos
+    const ddds = [
+        '11','12','13','14','15','16','17','18','19',
+        '21','22','24','27','28',
+        '31','32','33','34','35','37','38',
+        '41','42','43','44','45','46','47','48','49',
+        '51','53','54','55',
+        '61','62','63','64','65','66','67','68','69',
+        '71','73','74','75','77','79',
+        '81','82','83','84','85','86','87','88','89',
+        '91','92','93','94','95','96','97','98','99'
+    ];
+
+    if (nacional.length !== 11) {
+        return false;
+    }
+
+    const ddd = nacional.substring(0, 2);
+    const celular = nacional.substring(2);
+
+    if (!ddds.includes(ddd)) {
+        return false;
+    }
+
+    // Celular brasileiro começa com 9
+    if (!/^9\d{8}$/.test(celular)) {
+        return false;
+    }
+
+    return true;
+}
+
+// Salvar alterações do perfil
 saveEditBtn.addEventListener('click', async () => {
-  const novoUsername = editUsernameInput.value.trim();
-  const novaBio = editBioInput.value.trim();
-  const novoEmail = editEmailInput.value.trim();
-  const novoTelefone = editPhoneInput.value.trim();
-  const novaDataNascimento = editBirthInput.value || null; // string 'YYYY-MM-DD' ou null
-  if (novaDataNascimento) {
-  const hoje = new Date();
-  const dataNascimento = new Date(novaDataNascimento + 'T00:00:00');
 
-  if (dataNascimento > hoje) {
-    editStatus.textContent = 'A data de nascimento não pode ser uma data futura.';
+    const novoUsername = editUsernameInput.value.trim();
+    const novaBio = editBioInput.value.trim();
+    const novoEmail = editEmailInput.value.trim();
+    const novoTelefone = editPhoneInput.value.trim();
+    const novaDataNascimento = editBirthInput.value || null;
+
+    // Validar data de nascimento
+    if (novaDataNascimento) {
+        const hoje = new Date();
+        const dataNascimento = new Date(novaDataNascimento + 'T00:00:00');
+
+        if (dataNascimento > hoje) {
+            editStatus.textContent =
+                'A data de nascimento não pode ser uma data futura.';
+            editStatus.className = 'edit-status error';
+            return;
+        }
+    }
+
+    // Validar nome
+    if (!novoUsername) {
+        editStatus.textContent = 'O nome não pode ficar vazio.';
+        editStatus.className = 'edit-status error';
+        return;
+    }
+
+    // Validar usuário
+    if (!supabaseClient || !currentUserId || visualizandoOutroPerfil) {
+        editStatus.textContent = 'Usuário não identificado.';
+        editStatus.className = 'edit-status error';
+        return;
+    }
+
+    saveEditBtn.disabled = true;
+    editStatus.textContent = 'Salvando...';
+    editStatus.className = 'edit-status';
+
+    try {
+
+        // Atualizar dados do perfil
+        let { error: updateError } = await supabaseClient
+            .from('profiles')
+            .update({
+                username: novoUsername,
+                bio: novaBio,
+                phone: novoTelefone,
+                birth_date: novaDataNascimento
+            })
+            .eq('id', currentUserId);
+            
+            if (!validarCelularBrasil(novoTelefone)) {
+    editStatus.textContent =
+        'Digite um celular brasileiro válido com DDD. Exemplo: (11) 99999-9999';
+
     editStatus.className = 'edit-status error';
     return;
-  }
 }
-  const novaSenha = editPasswordInput.value;
-  const confirmarSenha = editPasswordConfirmInput.value;
+        let avisoColunas = '';
 
+        // Caso as colunas opcionais não existam
+        if (updateError) {
 
+            console.warn(
+                'Erro ao salvar campos adicionais:',
+                updateError.message
+            );
 
-  if (novaSenha || confirmarSenha) {
+            const resultadoBasico = await supabaseClient
+                .from('profiles')
+                .update({
+                    username: novoUsername,
+                    bio: novaBio
+                })
+                .eq('id', currentUserId);
 
-    if (novaSenha.length < 6) {
-        editStatus.textContent = 'A senha deve ter pelo menos 6 caracteres.';
-        return;
-    }
+            updateError = resultadoBasico.error;
 
-    if (novaSenha !== confirmarSenha) {
-        editStatus.textContent = 'As senhas não coincidem.';
-        return;
-    }
+            avisoColunas =
+                ' Telefone e nascimento não foram salvos. Verifique as colunas no banco de dados.';
+        }
 
-    const { error } = await supabaseClient.auth.updateUser({
-        password: novaSenha
-    });
+        if (updateError) {
+            throw updateError;
+        }
 
-    if (error) {
-        editStatus.textContent = 'Erro ao alterar senha: ' + error.message;
-        return;
-    }
-}
+        // Atualizar email, se foi alterado
+        let avisoEmail = '';
 
+        if (novoEmail && novoEmail !== currentEmail) {
 
-  if(!novoUsername){
-    editStatus.textContent = 'O nome não pode ficar vazio.';
-    editStatus.className = 'edit-status error';
-    return;
-  }
-  if(!currentUserId){
-    editStatus.textContent = 'Usuário não identificado.';
-    editStatus.className = 'edit-status error';
-    return;
-  }
+            const { error: emailError } =
+                await supabaseClient.auth.updateUser({
+                    email: novoEmail
+                });
 
-  saveEditBtn.disabled = true;
-  editStatus.textContent = 'Salvando...';
-  editStatus.className = 'edit-status';
+            if (emailError) {
+                avisoEmail =
+                    ' Email não alterado: ' + emailError.message;
+            } else {
+                currentEmail = novoEmail;
 
-  // Atualiza a tabela "profiles" com todos os campos da tela.
+                avisoEmail =
+                    ' Confirme o novo email na caixa de entrada.';
+            }
+        }
 
-  const { error } = await supabaseClient
-    .from('profiles')
-    .update({
-        username: novoUsername,
-        bio: novaBio,
-        phone: novoTelefone,
-        birth_date: novaDataNascimento,
-    })
-    .eq('id', currentUserId);
+        // Atualizar informações na tela
+        usernameText.textContent = '@' + novoUsername;
 
-    if (error) {
-    if (error.code === '23505') {
+        currentBio = novaBio;
+
+        currentProfile = {
+            ...currentProfile,
+            username: novoUsername,
+            bio: novaBio,
+            phone: novoTelefone,
+            birth_date: novaDataNascimento
+        };
+
+        mostrarBio(novaBio);
+
+        editHandleText.textContent = '@' + novoUsername;
+
         editStatus.textContent =
-            'Este telefone já está cadastrado em outra conta.';
-    } else {
+            'Perfil atualizado!' + avisoEmail + avisoColunas;
+
+        editStatus.className = 'edit-status success';
+
+        setTimeout(() => {
+            editOverlay.classList.remove('open');
+        }, 1200);
+
+    } catch (error) {
+
+        console.error('Erro ao atualizar perfil:', error);
+
         editStatus.textContent =
-            'Erro ao salvar: ' + error.message;
+            'Erro ao salvar: ' + (error.message || 'Tente novamente.');
+
+        editStatus.className = 'edit-status error';
+
+    } finally {
+
+        saveEditBtn.disabled = false;
+
     }
 
-    editStatus.className = 'edit-status error';
-    return;
-}
-
-
-
-  let avisoColunas = '';
-  if(error){
-    
-    console.warn('Não deu pra salvar phone/birth_date/state/city ainda, salvando só username/bio:', error.message);
-    ({ error } = await supabaseClient
-      .from('profiles')
-      .update({ username: novoUsername, bio: novaBio })
-      .eq('id', currentUserId));
-    avisoColunas = ' (telefone/nascimento/endereço não foram salvos: crie as colunas no banco, veja o comentário no código)';
-  }
-
-  if(error){
-    saveEditBtn.disabled = false;
-    console.error('Erro ao atualizar perfil:', error.message);
-    editStatus.textContent = error.message;
-    editStatus.className = 'edit-status error';
-    return;
-  }
-
-
-  
-  //    email confirmação  
-
-  let avisoEmail = '';
-  if(novoEmail && novoEmail !== currentEmail){
-    const { error:emailError } = await supabaseClient.auth.updateUser({ email: novoEmail });
-    if(emailError){
-      console.error('Erro ao atualizar email:', emailError.message);
-      avisoEmail = ' (email não alterado: ' + emailError.message + ')';
-    } else {
-      avisoEmail = ' Confirme o novo email na caixa de entrada.';
-    }
-  }
-
-  saveEditBtn.disabled = false;
-
-  // Atualiza a tela principal do perfil com os novos valores
-  usernameText.textContent = '@' + novoUsername;
-  currentBio = novaBio;
-  currentProfile = { ...currentProfile, phone:novoTelefone, birth_date:novaDataNascimento};
-  mostrarBio(novaBio);
-
-  editStatus.textContent = 'Perfil atualizado!' + avisoEmail + avisoColunas;
-  editStatus.className = 'edit-status success';
-  setTimeout(() => editOverlay.classList.remove('open'), 900);
 });
 
 // ---------- AVATAR ----------

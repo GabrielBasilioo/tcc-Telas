@@ -765,10 +765,11 @@ html[data-theme="dark"] body {
     }
 }
 
-
-
-
-/*cor do botão Salvar */
 .action:not(.saved) .action-circle {
     filter: sepia(1) saturate(1) hue-rotate(350deg);
+}
+
+.action.liked .action-circle {
+    color: #ef3f57;
+    filter: none;
 }
