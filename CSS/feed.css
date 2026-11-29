@@ -769,6 +769,6 @@ html[data-theme="dark"] body {
 
 
 /*cor do botão Salvar */
-.action.saved .action-circle {
+.action:not(.saved) .action-circle {
     filter: sepia(1) saturate(1) hue-rotate(350deg);
 }
