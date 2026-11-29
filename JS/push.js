@@ -11,9 +11,6 @@
     const SB_URL = 'https://blpueqrzgqypkabjnvlu.supabase.co';
     const SB_KEY = 'sb_publishable_b3ObyBNc_RiI5yoq8klo-Q_aSfOYVAg';
 
-    // 👉 COLE AQUI a chave PÚBLICA gerada com: npx web-push generate-vapid-keys
-    const VAPID_PUBLIC_KEY = 'COLE_AQUI_SUA_CHAVE_PUBLICA_VAPID';
-
     const sb = window.supabase.createClient(SB_URL, SB_KEY);
     const pagina = location.pathname.split('/').pop() || 'index.html';
 

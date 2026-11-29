@@ -44,7 +44,11 @@ const SUPABASE_URL = 'https://blpueqrzgqypkabjnvlu.supabase.co';
         statusMsg.classList.add('error');
         return;
       }
-
+      if(novaSenha.length < 6){
+      statusMsg.textContent = 'A senha deve ter pelo menos 6 caracteres.';
+      statusMsg.classList.add('error');
+      return;
+    }
       submitBtn.disabled = true;
       statusMsg.textContent = 'Salvando...';
 
