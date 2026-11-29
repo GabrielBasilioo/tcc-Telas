@@ -134,10 +134,12 @@
             statusMsg.textContent = 'Esse e-mail já está cadastrado. Tente entrar ou use outro e-mail.';
             statusMsg.classList.add('error');
           } else if(data.session){
-            statusMsg.textContent = 'Conta criada! Você já está logado(a).';
-          } else {
-            statusMsg.textContent = 'Conta criada! Verifique seu email para confirmar.';
-          }
+          statusMsg.textContent = 'Conta criada! Você já está logado(a).';
+          window.location.href = 'feed.html';
+        } else {
+          statusMsg.textContent = 'Não foi possível iniciar sua sessão. Verifique as configurações de autenticação.';
+          statusMsg.classList.add('error');
+        } 
 
         } else {
           const { data, error } = await supabaseClient.auth.signInWithPassword({ email, password });
